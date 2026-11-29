@@ -175,12 +175,11 @@ const capabilities = [
             <div class="cs-card">
               <span class="cs-live-stamp">● Live deployment</span>
               <span class="cs-eyebrow">Built 03 · Scale Operations</span>
-              <h3 class="cs-headline">Batch processing without hitting platform limits</h3>
-              <p class="cs-synopsis">Run high-volume operations at scale inside Google Workspace — structured, rate-aware, and resumable.</p>
+              <h3 class="cs-headline">Automation at scale without hitting platform limits</h3>
+              <p class="cs-synopsis">Scheduler sprawl consolidated into batch runners — each check grouped by when its output is needed, each failure isolated, one rule governing every future build.</p>
               <div class="cs-tags">
                 <span class="cs-tag">Google Sheets</span>
                 <span class="cs-tag">Apps Script</span>
-                <span class="cs-tag">Claude API</span>
                 <span class="cs-tag">Google Drive</span>
               </div>
               <button class="cs-toggle">Read the full case →</button>
@@ -188,25 +187,22 @@ const capabilities = [
             <div class="cs-detail">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Problem</span>
-                <p>Apps Script has execution limits. The Claude API has rate limits. Google Drive has quota. Any automation that processes large datasets will eventually hit one of them. Most teams discover this in production, not in testing.</p>
+                <p>Each new automation got its own scheduled job. Within months there were a dozen independent schedules — set up by different people at different times — running against a platform cap of 20. Jobs overlapped, competed for the same files, and failed silently. No one could answer "what runs at 9am?" without opening every job. The cap wasn't a distant risk. It was three automations away.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">What We Built</span>
                 <ul>
-                  <li>Batch size calculated per run based on remaining quota — not hardcoded</li>
-                  <li>Checkpoint written after every batch — if the run fails, it resumes from the last successful point</li>
-                  <li>Rate limiting built into every API call — no 429s, no silent failures</li>
-                  <li>Progress visible in the sheet — the operator can see exactly what's been processed</li>
-                  <li>Error rows flagged separately — isolated, retryable, never silently skipped</li>
-                  <li>Designed to run on a time trigger — no manual intervention needed once configured</li>
+                  <li>Schedules consolidated into a small number of batch runners, each grouping checks by when their output is needed — before the working day starts, mid-morning, and so on</li>
+                  <li>Each individual check runs inside its own error handler — one failure logs a named error and continues without stopping its neighbours</li>
+                  <li>A single rule governs all future builds: new automations are added to a batch, never given a schedule of their own</li>
+                  <li>The rule lives next to the list of current runners — every new contributor sees it first</li>
                 </ul>
-                <p class="cs-pull">The system that fails gracefully is the system that earns trust. We build for the edge case, not just the happy path.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Result</span>
-                <p>If you've tried to automate something at scale and hit a wall — rate limits, timeouts, partial runs — this is the architecture that makes it reliable. Volume is not a reason to stay manual.</p>
+                <p>If your team has accumulated independent scheduled jobs and the platform cap is becoming a planning concern — or jobs are failing silently and nobody knows — this architecture makes the whole system visible, resilient, and extensible without adding to the problem.</p>
               </div>
               <p class="cs-nda">Reference available under NDA on request.</p>
             </div>
@@ -216,8 +212,8 @@ const capabilities = [
             <div class="cs-card">
               <span class="cs-live-stamp">● Live deployment</span>
               <span class="cs-eyebrow">Built 04 · Data Integrity</span>
-              <h3 class="cs-headline">One source of truth that actually stays true</h3>
-              <p class="cs-synopsis">Single-owner data integrity in shared Google Sheets — with locks, validation, and audit logs built in.</p>
+              <h3 class="cs-headline">Single ownership for every status signal</h3>
+              <p class="cs-synopsis">One writer per tile — an explicit design rule applied across the whole system. Dashboards that leaders actually trust because the data can't contradict itself.</p>
               <div class="cs-tags">
                 <span class="cs-tag">Google Sheets</span>
                 <span class="cs-tag">Apps Script</span>
@@ -228,24 +224,23 @@ const capabilities = [
             <div class="cs-detail">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Problem</span>
-                <p>Shared spreadsheets are a collaboration tool that creates data problems. Someone edits a formula. Someone adds a row in the wrong format. Someone overwrites last month's figures. The errors are invisible until something breaks downstream.</p>
+                <p>A central dashboard showed one status tile per business process. For one process, two different automated jobs each wrote to the same tile — one from an intake workflow, one from a pipeline monitor. The tile flipped between two different values depending on which job ran last. Neither owner could reproduce what the other had written, so debugging took days. Leaders stopped trusting the dashboard and went back to asking people for updates.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">What We Built</span>
                 <ul>
-                  <li>Sheet structure locked — only designated fields are editable</li>
-                  <li>Input validation run on every change — wrong format rejected immediately, not discovered later</li>
-                  <li>Formula columns protected — no manual override, no accidental deletion</li>
-                  <li>Change log written to a separate tab — every edit timestamped, every editor identified</li>
-                  <li>Automated consistency check runs on schedule — flags any row that doesn't match expected structure</li>
-                  <li>Recovery path built in — the last clean state is always restorable</li>
+                  <li>One writer per tile became an explicit design rule applied across the whole system</li>
+                  <li>Each status indicator has exactly one owning agent — others may read it, never write it</li>
+                  <li>Plans and actuals, and active and historical records, live in separate sheets so no job has to guess which kind of row it is reading</li>
+                  <li>The dashboard shows only the latest entry per area and process, keeping history in the log without cluttering the view</li>
+                  <li>The second writer's logic was moved into the owning agent as an additional check, and its write access removed</li>
                 </ul>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Result</span>
-                <p>If your data lives in a shared sheet and you can't be certain it's correct, this gives you that certainty. Single-owner integrity at the data layer means everything built on top of it is reliable.</p>
+                <p>If your dashboards show values that flip unexpectedly — or if leaders have stopped trusting the automated signals and gone back to asking people — the root cause is almost always dual-writer conflict. This design rule eliminates it.</p>
               </div>
               <p class="cs-nda">Reference available under NDA on request.</p>
             </div>
