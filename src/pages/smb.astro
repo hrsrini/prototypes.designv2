@@ -131,13 +131,14 @@ const capabilities = [
           <div class="cs-item">
             <div class="cs-card">
               <span class="cs-live-stamp">● Live deployment</span>
-              <span class="cs-eyebrow">Built 02 · Document Operations</span>
-              <h3 class="cs-headline">Conditional document workflows that close themselves</h3>
-              <p class="cs-synopsis">Submission, review, escalation, and closure — handled by logic, not by chasing people over email.</p>
+              <span class="cs-eyebrow">Built 02 · Business Intelligence</span>
+              <h3 class="cs-headline">The briefing that runs itself</h3>
+              <p class="cs-synopsis">Multiple AI agents watching different parts of your operation simultaneously — writing a colour-coded signal to a central dashboard every morning. Nobody triggers it. Nobody compiles it.</p>
               <div class="cs-tags">
-                <span class="cs-tag">Google Forms</span>
-                <span class="cs-tag">Google Drive</span>
+                <span class="cs-tag">Google Sheets</span>
                 <span class="cs-tag">Apps Script</span>
+                <span class="cs-tag">Claude API</span>
+                <span class="cs-tag">Google Drive</span>
                 <span class="cs-tag">Gmail</span>
               </div>
               <button class="cs-toggle">Read the full case →</button>
@@ -145,25 +146,26 @@ const capabilities = [
             <div class="cs-detail">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Problem</span>
-                <p>Every business has a document submission process that works in theory and breaks in practice. Someone submits. Someone reviews. Something's missing. The request goes back. The original submitter doesn't respond. The reviewer forgets to follow up. The whole thing stalls in someone's inbox for three weeks.</p>
+                <p>What if your business briefed you every morning without anyone preparing it? Instead of waiting until month-end to discover cost overruns, stalled pipeline, or unbilled invoices — scattered across spreadsheets and folders that nobody has time to open.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">What We Built</span>
                 <ul>
-                  <li>Single intake point — one form, structured data, nothing missing on arrival</li>
-                  <li>Routing logic built in — the right reviewer gets it without a human making the call</li>
-                  <li>Status visible at every stage — no "where is this up to?" emails</li>
-                  <li>Automatic follow-up triggered by inactivity — the system chases, not the manager</li>
-                  <li>Conditional escalation — if it's not resolved in N days, it goes up the chain automatically</li>
-                  <li>Document generated on approval — no copy-paste from the form into a template</li>
-                  <li>Audit trail written throughout — who did what, when, with timestamps</li>
+                  <li>Multiple AI agents running inside Google Workspace, each watching a different part of the operation simultaneously</li>
+                  <li>Each agent reads its designated data source — costs, invoices, pipeline, capacity, activity</li>
+                  <li>Sends data to an AI model for interpretation</li>
+                  <li>Writes a structured signal — OK, WARNING, or CRITICAL — to a central dashboard</li>
+                  <li>Colour coded. One-click drill-down into the detail.</li>
+                  <li>Runs on a schedule. Nobody triggers it. Nobody compiles it. Nobody formats it.</li>
+                  <li>Drop a vendor invoice into a Drive folder — it's parsed and processed automatically</li>
+                  <li>Adding a new area to monitor means updating a row in a spreadsheet. Not writing code.</li>
                 </ul>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Result</span>
-                <p>The process still involves humans at every decision point. The automation just makes sure nothing gets lost between decisions. If you have a process that requires human judgement but keeps breaking due to coordination failure, this is the fix.</p>
+                <p>If your visibility into the business depends on someone preparing a report, you're always looking at yesterday's picture. This runs every morning before anyone arrives — and when something is wrong, the right person already knows.</p>
               </div>
               <p class="cs-nda">Reference available under NDA on request.</p>
             </div>
@@ -252,41 +254,38 @@ const capabilities = [
           <div class="cs-item">
             <div class="cs-card">
               <span class="cs-live-stamp">● Live deployment</span>
-              <span class="cs-eyebrow">Built 05 · Document Assembly</span>
-              <h3 class="cs-headline">Template-driven documents that write themselves</h3>
-              <p class="cs-synopsis">Populate, format, and distribute structured documents from a single data source — no copy-paste, no version drift.</p>
+              <span class="cs-eyebrow">Built 05 · Risk Classification</span>
+              <h3 class="cs-headline">Code decides the rating. AI writes the reason.</h3>
+              <p class="cs-synopsis">Deterministic logic computes severity from thresholds. The AI model explains in plain English. The same inputs always produce the same classification — and every escalation is defensible.</p>
               <div class="cs-tags">
-                <span class="cs-tag">Google Docs</span>
                 <span class="cs-tag">Google Sheets</span>
                 <span class="cs-tag">Apps Script</span>
-                <span class="cs-tag">Gmail</span>
-                <span class="cs-tag">Google Drive</span>
+                <span class="cs-tag">Claude API</span>
               </div>
               <button class="cs-toggle">Read the full case →</button>
             </div>
             <div class="cs-detail">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Problem</span>
-                <p>Every business produces recurring documents. Reports. Certificates. Proposals. Letters. Each one starts from a template, gets filled in manually, gets formatted, gets checked, gets sent. The process is the same every time. The errors are the same every time.</p>
+                <p>An AI model was deciding whether each area was healthy, at risk, or critical. Early results looked impressive — but the same data sometimes produced different ratings on different days. Wording in the data shifted the rating even when the numbers were unchanged. Nobody could explain exactly why an item was rated critical, which made escalations hard to defend.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">What We Built</span>
                 <ul>
-                  <li>Master template in Google Docs with named placeholders</li>
-                  <li>Data pulled from a source sheet — one row per document</li>
-                  <li>Document generated per row — name, date, figures, signatures all resolved from data</li>
-                  <li>Formatting applied automatically — consistent every time, regardless of who runs it</li>
-                  <li>Document saved to Drive in the correct folder structure</li>
-                  <li>Distribution triggered on generation — email or Drive share, depending on recipient type</li>
-                  <li>Batch run available — generate all documents for a period in one trigger</li>
+                  <li>The job split in two: code decides severity, AI writes the narrative</li>
+                  <li>Thresholds written as plain logic — "due within 7 days is critical, within 30 is a warning" — computed directly from the data</li>
+                  <li>The AI model receives the computed rating and the facts behind it</li>
+                  <li>Returns a plain-English summary for the dashboard and daily digest</li>
+                  <li>Large datasets truncated to a fixed row count before the model reads them</li>
+                  <li>Missing data surfaced in the output — never silently dropped</li>
                 </ul>
-                <p class="cs-pull">If a human is copying data from a spreadsheet into a document, that's a job for code. We've never seen a template process that couldn't be automated.</p>
+                <p class="cs-pull">The same inputs always produce the same classification. The narrative varies, as good writing should. Putting AI in charge of the decision produces inconsistency. Putting it in charge of the explanation produces clarity.</p>
               </div>
               <hr class="cs-divider">
               <div class="cs-detail-section">
                 <span class="cs-section-label">The Result</span>
-                <p>If you produce any recurring document — and the content varies only by the data, not by judgement — this removes the manual work entirely. The only human step remaining is approving the trigger.</p>
+                <p>If your team can't explain exactly why something was flagged, your alerts stop being trusted. This architecture separates what the system knows from how it explains it — making every classification testable and every escalation defensible.</p>
               </div>
               <p class="cs-nda">Reference available under NDA on request.</p>
             </div>
