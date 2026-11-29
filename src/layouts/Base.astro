@@ -2,42 +2,77 @@
 import '../styles/global.css';
 interface Props {
   title: string;
-  fullTitle?: string;
-  description?: string;
-  path?: string;
+  description: string;
+  ogImage?: string;
 }
-const { title, fullTitle, description = 'AI-led automation consulting for Google Workspace and Microsoft 365. Built as a prototype. Shipped to production.', path = '' } = Astro.props;
+const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const siteUrl = 'https://www.prototypes.design';
+const rawPath = Astro.url.pathname;
+const cleanPath = rawPath === '/' ? '/' : rawPath.replace(/\/$/, '');
+const canonical = `${siteUrl}${cleanPath}`;
+const fullTitle = `${title} | prototypes.design`;
+const ogImageUrl = `${siteUrl}${ogImage}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Prototypes by Design',
+  alternateName: 'prototypes.design',
+  url: siteUrl,
+  logo: `${siteUrl}/favicon.svg`,
+  image: ogImageUrl,
+  description: 'AI-led automation consulting. We build workflow automation natively inside Google Workspace and Microsoft 365.',
+  email: 'prototypenow@prototypes.design',
+  areaServed: 'Worldwide',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pune',
+    addressRegion: 'Maharashtra',
+    addressCountry: 'IN',
+  },
+  knowsAbout: [
+    'Google Workspace automation',
+    'Google Apps Script',
+    'Google Sheets automation',
+    'Microsoft 365 automation',
+    'Power Automate',
+    'Copilot Studio',
+    'AI Builder',
+    'Workflow automation',
+    'AI-led process automation',
+  ],
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'NovoUp Technologies',
+    url: 'https://novoup.com',
+  },
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{fullTitle ?? `${title} · prototypes.design`}</title>
-  <script type="application/ld+json" is:inline>{JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Prototypes by Design",
-    "url": "https://prototypes.design",
-    "description": "AI-led automation consulting for Google Workspace and Microsoft 365. Working prototypes that ship to production.",
-    "areaServed": "Worldwide",
-    "serviceType": ["Google Workspace Automation", "Microsoft 365 Automation", "AI-led Process Automation"],
-    "provider": {
-      "@type": "Organization",
-      "name": "NovoUp Technologies",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pune",
-        "addressCountry": "IN"
-      },
-      "url": "https://novoup.com"
-    }
-  })}</script>
+  <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content={fullTitle ?? `${title} · prototypes.design`} />
-  <meta property="og:description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="prototypes.design" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

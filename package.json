@@ -10,7 +10,11 @@
   },
   "dependencies": {
     "@astrojs/node": "^9.0.0",
+    "@astrojs/sitemap": "^3.7.6",
     "astro": "^5.0.0",
     "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
